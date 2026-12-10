@@ -24,6 +24,30 @@
           "value": "(6,4) 乘积比较用一个含矩阵分数幂的乘积的迹给出十因子有序字的平均迹下界。由引理 2 可推出相应的指数迹下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both sides vanish at d = 0 because the traces are empty sums. A singular input is allowed because the spectral function t ↦ t^{3/2} is defined at zero and no inverse is taken.",
+        "correspondence": {
+          "conclusion": "The fourth power of A^{3/2}B has trace at most the mean of the 210 word traces. Lean multiplies the left trace by 210 and compares it to the sum of the word traces.",
+          "correspondence": "The Boolean list partitions words by first letter and enumerates every ordering once. Word reversal and cyclicity make both compared traces real, and multiplying by 210 preserves the inequality direction.",
+          "definitions": "Use the usual unnormalized matrix trace and the spectral power A^{6/4}. For each word, substitute six first-letter occurrences by A and four second-letter occurrences by B, preserving their order.",
+          "hypotheses": "A and B are complex positive semidefinite square matrices of the same finite size. The manuscript takes d positive, and Lean includes every natural d with a trivial case at zero.",
+          "reviewer": "site-review-bsKirF9g9ocoBxNgVnfJBbx_1NTIlYDkGgGWbmoalNQ",
+          "scope": "The frozen scope is E_{6,4} in all finite dimensions. Page 2, Theorem 2 gives d ≤ 2, and page 3, Lemma 2 gives E_{6,4} implying L_{6,4}. The all-dimensional product proof is attributed to TrureTuring.",
+          "source_statement": "Daniel Hägele, arXiv:2611.00129v1, §1, p. 2. The display (E_{n,m}) and the preceding definition of the word average specialize at n = 6 and m = 4 to the frozen product comparison."
+        },
+        "dependencies": "The fixed target imports Mathlib and defines its word list and evaluator locally. The proposed solution cites the separate, fixed TrureTuring declaration for the completed result.",
+        "domains": "Lean represents complex d by d matrices as Matrix (Fin d) (Fin d) ℂ, PSD as PosSemidef, and the target order as the usual real order on the real parts of traces.",
+        "evidence": {
+          "audit_sha256": "51732fea37a5f852c213ea70ac641db92a704be5ed72c9069f34cc7b9366fb2a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab490fa5fd2fc4eb77c7e90ab5cd4b11a62ffeb4fd052aa4e6d3d16f419072db"
+        },
+        "nonvacuity": "For every positive size, the two identity matrices satisfy the assumptions. The left trace is d and the right sum is 210d, giving equality after scaling.",
+        "preparer": "site-publication-de2ba8456cc26862315592c15169b376c9ad99f0",
+        "reviewer": "site-review-bsKirF9g9ocoBxNgVnfJBbx_1NTIlYDkGgGWbmoalNQ",
+        "source_sha256": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa",
+        "target_digest": "8026139dcf6c6ab95b9be9142ef09956aa5da80f2d489701c2191714de983ec3"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "de2ba8456cc26862315592c15169b376c9ad99f0",
         "sha256": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8026139dcf6c6ab95b9be9142ef09956aa5da80f2d489701c2191714de983ec3"
     }
   }
