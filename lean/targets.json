@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-093558-2E08-HageleRefinedBMV64ProductAllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite. Let $\\mathcal W_{6,4}$ be the set of all $\\binom{10}{4}=210$ ordered words with six copies of the first letter and four copies of the second. Write $w(A,B)$ for the product obtained by substituting $A$ and $B$ for the two letters and multiplying in order. Does every such pair satisfy\n\n$$\n\\operatorname{Tr}\\bigl((A^{3/2}B)^4\\bigr) \\le \\frac{1}{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$",
+          "title": "Hägele’s refined Bessis–Moussa–Villani product trace lower bound at (6,4) in all finite dimensions",
+          "value": "The (6,4) product comparison bounds an average of ten-factor word traces by the trace of a single fractional-power product. By Lemma 2 it yields the corresponding exponential lower bound."
+        },
+        "zh": {
+          "statement": "对任意正整数 $d$，设 $A,B\\in M_d(\\mathbb C)$ 为半正定矩阵。令 $\\mathcal W_{6,4}$ 为由六个第一类字母和四个第二类字母组成的全部 $\\binom{10}{4}=210$ 个有序字的集合。将两类字母分别替换为 $A$ 和 $B$，再按字中的次序相乘，所得乘积记为 $w(A,B)$。每一对这样的矩阵是否都满足\n\n$$\n\\operatorname{Tr}\\bigl((A^{3/2}B)^4\\bigr) \\le \\frac{1}{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$",
+          "title": "Hägele 的精化 Bessis–Moussa–Villani 乘积迹下界（任意有限维的 (6,4) 情形）",
+          "value": "(6,4) 乘积比较用一个含矩阵分数幂的乘积的迹给出十因子有序字的平均迹下界。由引理 2 可推出相应的指数迹下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, p. 2, §1, displayed inequality (Eₙ,ₘ) at (n,m)=(6,4), and Theorem 2 for the range proved in that version.",
+        "path": "README.md",
+        "prior_credit": "Hägele formulated the product comparison and proves this case for dimensions at most two in Theorem 2. TrureTuring’s RefinedBMV.product_bound64 proves it in every finite dimension.",
+        "revision": "de2ba8456cc26862315592c15169b376c9ad99f0",
+        "sha256": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa"
+      },
+      "state": "preparing",
+      "target_digest": "8026139dcf6c6ab95b9be9142ef09956aa5da80f2d489701c2191714de983ec3"
+    }
+  }
 }
