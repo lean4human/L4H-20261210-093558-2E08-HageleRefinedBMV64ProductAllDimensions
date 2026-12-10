@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite.",
+      "id": "quantified-psd-domain",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{6,4}$ be the set of all $\\binom{10}{4}=210$ ordered words with six copies of the first letter and four copies of the second.",
+      "id": "word-enumeration",
+      "lean_fragment": "def HageleProduct64.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 => (words a (b + 1)).map (true :: ·) ++\n      (words (a + 1) b).map (false :: ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $w(A,B)$ for the product obtained by substituting $A$ and $B$ for the two letters and multiplying in order.",
+      "id": "ordered-word-evaluation",
+      "lean_fragment": "noncomputable def HageleProduct64.evalWord {d : ℕ}\n    (A B : Matrix (Fin d) (Fin d) ℂ) : List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace is the ordinary unnormalized matrix trace. The power $A^{3/2}$ is defined by the spectral theorem and allows singular $A$.",
+      "id": "trace-and-spectral-power",
+      "lean_fragment": "(210 : ℝ) * (Matrix.trace (((A ^ (6 / 4 : ℝ)) * B) ^ (4 : ℕ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both traces being compared are real. Reversing each word pairs its trace with the complex conjugate, and cyclicity gives $\\operatorname{Tr}((A^{3/2}B)^4)=\\operatorname{Tr}((A^{3/4}BA^{3/4})^4)$. Lean compares their real parts, clears the factor $1/210$, and includes the zero-dimensional case, where both sides vanish.",
+      "id": "real-valued-comparison",
+      "lean_fragment": "    (210 : ℝ) * (Matrix.trace (((A ^ (6 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n      ((HageleProduct64.words 6 4).map fun w =>\n        (Matrix.trace (HageleProduct64.evalWord A B w)).re).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such pair satisfy\n\n$$\n\\operatorname{Tr}\\bigl((A^{3/2}B)^4\\bigr) \\le \\frac{1}{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$",
+      "id": "mean-trace-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →\n    (210 : ℝ) * (Matrix.trace (((A ^ (6 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n      ((HageleProduct64.words 6 4).map fun w =>\n        (Matrix.trace (HageleProduct64.evalWord A B w)).re).sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de2ba8456cc26862315592c15169b376c9ad99f0",
+  "reading": {
+    "en": {
+      "contribution": "The target states the product comparison for every finite size of complex positive semidefinite matrices. It gives an explicit ordered word enumeration, clears the positive denominator and uses real parts to express the scalar order.",
+      "credit": "Daniel Hägele formulated the product comparison and proved the (6,4) case in dimensions at most two in Theorem 2 of arXiv:2611.00129v1. The all-dimensional Lean proof is credited to the TrureTuring contributors through RefinedBMV.product_bound64.",
+      "motivation": "The word mean averages 210 traces of noncommutative products. Comparing it with one evenly spread fractional-power product gives the product bound used in Lemma 2 to derive the exponential lower bound at (6,4).",
+      "statement": "For every positive integer $d$, let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite. Let $\\mathcal W_{6,4}$ be the set of all $\\binom{10}{4}=210$ ordered words with six copies of the first letter and four copies of the second. Write $w(A,B)$ for the product obtained by substituting $A$ and $B$ for the two letters and multiplying in order. Does every such pair satisfy\n\n$$\n\\operatorname{Tr}\\bigl((A^{3/2}B)^4\\bigr) \\le \\frac{1}{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$",
+      "title": "Hägele’s refined Bessis–Moussa–Villani product trace lower bound at (6,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题量化任意有限阶复半正定矩阵，明确枚举有序字，以实部表达迹的实数比较，并乘以正分母将平均值改写为总和。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 第 2 页给出乘积迹比较，并在定理 2 证明 (6,4) 的一维和二维情形。所有有限维的形式化解答引用 TrureTuring 贡献者的 RefinedBMV.product_bound64。",
+      "motivation": "这个比较用一个尽量均匀分布两类因子的分数幂乘积的迹，为 210 个有序字的平均迹给出下界。论文引理 2 由此推出 (6,4) 的指数迹下界。",
+      "statement": "对任意正整数 $d$，设 $A,B\\in M_d(\\mathbb C)$ 为半正定矩阵。令 $\\mathcal W_{6,4}$ 为由六个第一类字母和四个第二类字母组成的全部 $\\binom{10}{4}=210$ 个有序字的集合。将两类字母分别替换为 $A$ 和 $B$，再按字中的次序相乘，所得乘积记为 $w(A,B)$。每一对这样的矩阵是否都满足\n\n$$\n\\operatorname{Tr}\\bigl((A^{3/2}B)^4\\bigr) \\le \\frac{1}{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$",
+      "title": "Hägele 的精化 Bessis–Moussa–Villani 乘积迹下界（任意有限维的 (6,4) 情形）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-093558-2E08-HageleRefinedBMV64ProductAllDimensions",
+  "review_scope": {
+    "boundary_cases": "Both sides vanish at d = 0 because the traces are empty sums. A singular input is allowed because the spectral function t ↦ t^{3/2} is defined at zero and no inverse is taken.",
+    "correspondence": {
+      "conclusion": "The fourth power of A^{3/2}B has trace at most the mean of the 210 word traces. Lean multiplies the left trace by 210 and compares it to the sum of the word traces.",
+      "correspondence": "The Boolean list partitions words by first letter and enumerates every ordering once. Word reversal and cyclicity make both compared traces real, and multiplying by 210 preserves the inequality direction.",
+      "definitions": "Use the usual unnormalized matrix trace and the spectral power A^{6/4}. For each word, substitute six first-letter occurrences by A and four second-letter occurrences by B, preserving their order.",
+      "hypotheses": "A and B are complex positive semidefinite square matrices of the same finite size. The manuscript takes d positive, and Lean includes every natural d with a trivial case at zero.",
+      "reviewer": "site-review-bsKirF9g9ocoBxNgVnfJBbx_1NTIlYDkGgGWbmoalNQ",
+      "scope": "The frozen scope is E_{6,4} in all finite dimensions. Page 2, Theorem 2 gives d ≤ 2, and page 3, Lemma 2 gives E_{6,4} implying L_{6,4}. The all-dimensional product proof is attributed to TrureTuring.",
+      "source_statement": "Daniel Hägele, arXiv:2611.00129v1, §1, p. 2. The display (E_{n,m}) and the preceding definition of the word average specialize at n = 6 and m = 4 to the frozen product comparison."
+    },
+    "dependencies": "The fixed target imports Mathlib and defines its word list and evaluator locally. The proposed solution cites the separate, fixed TrureTuring declaration for the completed result.",
+    "domains": "Lean represents complex d by d matrices as Matrix (Fin d) (Fin d) ℂ, PSD as PosSemidef, and the target order as the usual real order on the real parts of traces.",
+    "nonvacuity": "For every positive size, the two identity matrices satisfy the assumptions. The left trace is d and the right sum is 210d, giving equality after scaling.",
+    "preparer": "site-publication-de2ba8456cc26862315592c15169b376c9ad99f0",
+    "reviewer": "site-review-bsKirF9g9ocoBxNgVnfJBbx_1NTIlYDkGgGWbmoalNQ",
+    "source_sha256": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa",
+    "target_digest": "8026139dcf6c6ab95b9be9142ef09956aa5da80f2d489701c2191714de983ec3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, p. 2, §1, displayed inequality (Eₙ,ₘ) at (n,m)=(6,4), and Theorem 2 for the range proved in that version.",
+    "path": "README.md",
+    "prior_credit": "Hägele formulated the product comparison and proves this case for dimensions at most two in Theorem 2. TrureTuring’s RefinedBMV.product_bound64 proves it in every finite dimension.",
+    "revision": "de2ba8456cc26862315592c15169b376c9ad99f0",
+    "sha256": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa"
+  },
+  "source_digest": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa",
+  "sources": {
+    "README.md": {
+      "sha256": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/-- Enumerate all ordered words with the given letter counts.\nThe first letter is true and the second is false.\nAdapted from TrureTuring's RefinedBMVWords (Apache-2.0). -/\ndef HageleProduct64.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 => (words a (b + 1)).map (true :: ·) ++\n      (words (a + 1) b).map (false :: ·)\n\n/-- Evaluate a word by multiplying its matrices in the listed order. -/\nnoncomputable def HageleProduct64.evalWord {d : ℕ}\n    (A B : Matrix (Fin d) (Fin d) ℂ) : List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w\n\n/-- The product trace bound with six copies of A and four copies of B.\nMultiply the mean inequality by 210 and compare real parts. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →\n    (210 : ℝ) * (Matrix.trace (((A ^ (6 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n      ((HageleProduct64.words 6 4).map fun w =>\n        (Matrix.trace (HageleProduct64.evalWord A B w)).re).sum\n",
+    "state": "preparing",
+    "target_digest": "8026139dcf6c6ab95b9be9142ef09956aa5da80f2d489701c2191714de983ec3"
+  },
+  "target_id": "proposition"
+}

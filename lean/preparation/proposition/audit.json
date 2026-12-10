@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean also quantifies over d = 0, where both traces are empty sums and both sides are zero. For d ≥ 1 any finite index set can be represented by Fin d.",
+      "clause": "quantified-psd-domain",
+      "conclusion": "For each pair satisfying these hypotheses the Lean proposition requires the same trace inequality after clearing the average denominator.",
+      "definitions": "The paper states the product comparison for positive semidefinite matrices. The complex matrix domain is consistent with the paper’s Hermitian and complex conjugation conventions in Sections 3 and 4.",
+      "dependencies": "Mathlib supplies complex matrices and matrix positive semidefiniteness. Both word operations are defined in the frozen file.",
+      "hypotheses": "The two PosSemidef antecedents require both A and B to be positive semidefinite. They include Hermitian symmetry and admit zero eigenvalues.",
+      "nonvacuity": "In every size d ≥ 1, A = B = I is an admissible pair. Both interpretations include this pair and give equality.",
+      "quantifiers": "For each positive integer d the manuscript quantifies over every pair of complex square matrices of that common size. Lean indexes rows and columns by Fin d.",
+      "scope_and_credit": "Hägele’s Theorem 2 proves the case (6,4) for d ≤ 2. The frozen universal quantifiers expressly include the remaining positive dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exhausted letter count leaves a unique word made from the remaining letter. The base case contains the single empty word.",
+      "clause": "word-enumeration",
+      "conclusion": "The recursive list has binomial(10,4) = 210 entries, giving exactly the numerator of the word average in the paper’s definition of A_{6,4}.",
+      "definitions": "The recursion starts with the empty word and partitions positive counts by the first Boolean. The two prefixed lists are disjoint and exhaust their respective first-letter cases.",
+      "dependencies": "The enumeration uses finite Lean lists and Booleans. The two branches preserve the specified counts by construction.",
+      "hypotheses": "The word list depends only on the two counts. Positive semidefiniteness enters the matrix comparison after each word is evaluated.",
+      "nonvacuity": "Choosing any four positions among ten for the second letter produces an element of the list, so the mean has a strictly positive denominator.",
+      "quantifiers": "For each input pair the word sum uses every ordered word with exactly six first letters and four second letters, each once.",
+      "scope_and_credit": "This specializes Hägele’s word sum immediately before equation (1) on page 2, including multiplicity before taking traces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity terminates the recursion, including for Fin 0. The trace of every resulting zero-dimensional product is an empty sum.",
+      "clause": "ordered-word-evaluation",
+      "conclusion": "Left multiplication of the tail preserves the order of each word. Its evaluation is the matrix whose trace appears as that word’s summand.",
+      "definitions": "The empty word evaluates to the identity. A true head multiplies A on the left of the tail product and a false head does the same with B.",
+      "dependencies": "The evaluator uses square matrix multiplication and its identity from Mathlib. No rearrangement of letter positions is used in evaluating a word.",
+      "hypotheses": "Any two matrices of the common size can be substituted into the evaluator. The proposition supplies positive semidefiniteness for the trace comparison.",
+      "nonvacuity": "For identity inputs every word evaluates to the identity, so the comparison includes a concrete family of admissible evaluated words.",
+      "quantifiers": "The evaluator applies to every word of the enumerated list at every fixed size and for both input matrices.",
+      "scope_and_credit": "The evaluator implements the ordered words used to define S_{n+m,m} on page 2 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue stays zero under the 3/2 power. For a matrix on Fin 0, the trace in the left side vanishes.",
+      "clause": "trace-and-spectral-power",
+      "conclusion": "The left-hand comparison uses the trace of the fourth power of A^{3/2}B. Its multiplicative factor 210 comes from clearing the positive mean denominator.",
+      "definitions": "Mathlib’s matrix real power on a positive semidefinite matrix is its spectral power. The real exponent 6/4 is 3/2 and Matrix.trace sums diagonal entries.",
+      "dependencies": "This uses the positive semidefinite matrix power and ordinary trace from Mathlib, matching the spectral power convention below the displayed product bound.",
+      "hypotheses": "The PSD hypotheses allow singular matrices. The exponent is positive, so the scalar spectral function is defined at a zero eigenvalue with value zero.",
+      "nonvacuity": "For A = B = I in any positive dimension the spectral power is I, and its fourth product power has unnormalized trace d.",
+      "quantifiers": "For each universally quantified A and B, Lean applies the indicated real power to A, multiplies by B and raises the product to the fourth natural power.",
+      "scope_and_credit": "Page 2, immediately below (E_{n,m}), specifies the spectral theorem convention. Substituting n = 6 and m = 4 yields the manuscript’s power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Palindromic words already have real trace. At d = 0 both sides are zero, so the added dimension has no effect on the mathematical assertion.",
+      "clause": "real-valued-comparison",
+      "conclusion": "Both sides of the manuscript inequality are real. Linearity of the real part makes the sum of real parts in Lean equal to the real part of the sum.",
+      "definitions": "Word reversal sends a product trace to its complex conjugate and permutes the full word list. Trace cyclicity puts the left trace into the fourth power of the Hermitian matrix A^{3/4}BA^{3/4}.",
+      "dependencies": "The reading uses the trace identities for adjoints and cyclic permutations and the spectral power convention. The target encodes the resulting real ordering explicitly.",
+      "hypotheses": "Hermitian symmetry follows from each PosSemidef hypothesis. The identity A^{3/4}A^{3/4} = A^{3/2} holds on the nonnegative spectrum, including zero.",
+      "nonvacuity": "Identity inputs make both original traces real and attain equality. Singular PSD inputs such as A = 0 also lie in the quantifier domain.",
+      "quantifiers": "The real-valued interpretation holds for every PSD pair because both matrices, and the relevant powers of A, are Hermitian.",
+      "scope_and_credit": "Taking real parts implements the real comparison of Hägele’s (E_{6,4}), while the symmetry of the word list accounts for individual traces that may be complex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 0 every trace is zero. For d = 1 the matrices commute and each word trace equals the single-product trace.",
+      "clause": "mean-trace-lower-bound",
+      "conclusion": "Multiplying the displayed inequality by the strictly positive real 210 preserves ≤ and converts the mean of the word traces into their sum.",
+      "definitions": "The right-hand side is the ordinary trace mean over all 210 ordered words, while the left-hand side is the single fractional-power product trace.",
+      "dependencies": "The proposition uses Mathlib and the two fixed local word definitions. Its statement is available independently of the later TrureTuring proof citation.",
+      "hypotheses": "Only the common finite size and positive semidefiniteness of both complex inputs are required. Singular inputs and noncommuting inputs are admitted.",
+      "nonvacuity": "For each positive d, I and I give a left trace of d and a sum of 210d. This verifies the averaging convention on an admissible family.",
+      "quantifiers": "The frozen question fixes the affirmative inequality for every admissible pair in every positive finite dimension. Lean adds the automatic d = 0 case.",
+      "scope_and_credit": "The paper’s equation (E_{n,m}) gives this comparison at (6,4). Theorem 2 proves d ≤ 2 and Lemma 2 derives the distinct exponential inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab490fa5fd2fc4eb77c7e90ab5cd4b11a62ffeb4fd052aa4e6d3d16f419072db",
+  "repository": "lean4human/L4H-20261210-093558-2E08-HageleRefinedBMV64ProductAllDimensions",
+  "reviewer_operation": "site-review-bsKirF9g9ocoBxNgVnfJBbx_1NTIlYDkGgGWbmoalNQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen excerpts cover the universal matrix domain, both PSD assumptions, the complete word set, ordered evaluation, ordinary trace, spectral power, real-valued interpretation, and the direction and weight of the inequality. These are the complete obligations of the paper’s displayed (E_{n,m}) at n = 6 and m = 4 on page 2. Lean’s d = 0 instance adds only the equality of two empty traces. Theorem 2 credits the paper’s d ≤ 2 case, and Lemma 2 concerns the consequent exponential comparison.",
+  "source_digest": "c689e7032bca2c7c7983be71560bb0594b4bf7fc9d63004147a739c9bb4637aa",
+  "target_id": "proposition"
+}
